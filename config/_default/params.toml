@@ -3,7 +3,7 @@ hide_navbar_on_scroll = true
 footer = "Copyright © Eren Ertürk"
 author.name = "Eren Ertürk"
 color_scheme = "light"
-version = "1.1.1" # CHANGELOG.md ile aynı tutulur
+version = "1.2.0" # CHANGELOG.md ile aynı tutulur
 
 enable_zooming_js = true
 enable_header_anchor = true

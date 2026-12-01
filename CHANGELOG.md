@@ -4,6 +4,15 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) biçimini izle
 
 Sürüm numarası MAJOR.MINOR.PATCH biçimindedir: MAJOR = site yapısı veya URL değişikliği (mevcut bağlantıları bozar), MINOR = yeni bölüm, özellik veya sayfa, PATCH = hata düzeltmesi, metin düzeltmesi, stil ayarı. Tek başına blog yazıları sürüm artışı gerektirmez.
 
+## [1.2.0] - 2026-12-01
+
+### Eklendi
+- Siteye özel favicon: Ubuntu Sans Mono ile “ee_” monogramı (terminal imleci). `favicon.svg` karanlık modda renklerini tersine çevirir; `favicon.ico` (16/32/48 px) ve `apple-touch-icon.png` (180 px) eklendi.
+- Favicon tasarım kaynağı `design/favicon.pen`.
+
+### Değiştirildi
+- Temanın varsayılan `favicon.ico` dosyası yeni ikonla değiştirildi.
+
 ## [1.1.1] - 2026-12-01
 
 ### Değiştirildi
