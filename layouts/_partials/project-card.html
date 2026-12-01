@@ -14,9 +14,8 @@
   {{- end }}
   {{- if or $kind $stack }}
   <span class="project-row-meta">
-    {{- with $kind }}{{ i18n (printf "project_kind_%s" .) | default . }}{{ end -}}
-    {{- if and $kind $stack }} &middot; {{ end -}}
-    {{- with $stack }}<span lang="en">{{ delimit . ", " }}</span>{{ end -}}
+    {{- with $kind }}<span class="project-row-kind">{{ i18n (printf "project_kind_%s" .) | default . }}</span>{{ end -}}
+    {{- with $stack }}<span class="project-row-stack" lang="en">{{ delimit . ", " }}</span>{{ end -}}
   </span>
   {{- end }}
 </a>

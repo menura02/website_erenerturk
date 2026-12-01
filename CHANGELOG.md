@@ -4,6 +4,15 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) biçimini izle
 
 Sürüm numarası MAJOR.MINOR.PATCH biçimindedir: MAJOR = site yapısı veya URL değişikliği (mevcut bağlantıları bozar), MINOR = yeni bölüm, özellik veya sayfa, PATCH = hata düzeltmesi, metin düzeltmesi, stil ayarı. Tek başına blog yazıları sürüm artışı gerektirmez.
 
+## [1.1.1] - 2026-12-01
+
+### Değiştirildi
+- Proje kartlarında kullanılan teknolojiler sağ alta, proje türü sol alta taşındı.
+
+### Düzeltildi
+- Karanlık modda "Canlı" durum yazısı artık ana metin renginde.
+- Proje kartlarının iç boşlukları artırıldı.
+
 ## [1.1.0] - 2026-12-01
 
 ### Eklendi
