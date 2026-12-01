@@ -1,0 +1,10 @@
+{{ define "content" }}
+<div class="content-margin">
+  <h1>{{ i18n "project_posts_about" }}</h1>
+  <ul class="list-layout">
+    {{- range .Data.Terms.Alphabetical }}
+    <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a> <span>{{ .Count }}</span></li>
+    {{- end }}
+  </ul>
+</div>
+{{ end }}

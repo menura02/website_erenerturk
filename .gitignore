@@ -131,3 +131,7 @@ hugo.darwin
 hugo.linux
 
 # End of https://www.toptal.com/developers/gitignore/api/hugo
+
+# Hugo build artifacts
+/resources/_gen/
+.hugo_build.lock

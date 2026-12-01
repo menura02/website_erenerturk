@@ -1,0 +1,20 @@
+{{- /* Live / repo / demo links; empty values render nothing. Context: a project page. */ -}}
+{{- $links := .Params.links | default dict -}}
+{{- $any := or $links.live $links.repo $links.demo (eq .Params.source "closed") -}}
+{{- if $any }}
+<div class="project-links">
+  {{- with $links.live }}
+  <a href="{{ . }}" class="project-link project-link--secondary" target="_blank" rel="noopener noreferrer">{{ i18n "project_link_live" }} &rarr;</a>
+  {{- end }}
+  {{- with $links.demo }}
+  <a href="{{ . }}" class="project-link project-link--secondary" target="_blank" rel="noopener noreferrer">{{ i18n "project_link_demo" }} &rarr;</a>
+  {{- end }}
+  {{- with $links.repo }}
+  <a href="{{ . }}" class="project-link project-link--secondary" target="_blank" rel="noopener noreferrer">{{ i18n "project_link_repo" }} &rarr;</a>
+  {{- else }}
+    {{- if eq $.Params.source "closed" }}
+  <span class="project-note">{{ i18n "project_closed_source" }}</span>
+    {{- end }}
+  {{- end }}
+</div>
+{{- end }}

@@ -1,0 +1,22 @@
+{{- /* Minimal list row. Context: a project page. Optional dict key: none; archived rows hide status. */ -}}
+{{- $status := .Params.status -}}
+{{- $kind := .Params.project_type -}}
+{{- $stack := first 3 (.Params.stack | default slice) -}}
+<a class="project-row" href="{{ .RelPermalink }}">
+  <span class="project-row-head">
+    <span class="project-row-title">{{ .Title }}</span>
+    {{- if and $status (ne $status "archived") }}
+    <span class="project-status project-status--{{ $status }}">{{ i18n (printf "project_status_%s" $status) | default $status }}</span>
+    {{- end }}
+  </span>
+  {{- with .Description }}
+  <span class="project-row-desc">{{ . }}</span>
+  {{- end }}
+  {{- if or $kind $stack }}
+  <span class="project-row-meta">
+    {{- with $kind }}{{ i18n (printf "project_kind_%s" .) | default . }}{{ end -}}
+    {{- if and $kind $stack }} &middot; {{ end -}}
+    {{- with $stack }}<span lang="en">{{ delimit . ", " }}</span>{{ end -}}
+  </span>
+  {{- end }}
+</a>

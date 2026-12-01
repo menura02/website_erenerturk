@@ -15,6 +15,7 @@ pagerSize = 5
 category = "categories"
 tag = "tags"
 series = "series"
+proje = "projeler"
 
 [outputs]
 home = ["HTML", "RSS", "JSON"]
