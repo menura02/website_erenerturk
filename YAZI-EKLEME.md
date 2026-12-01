@@ -86,6 +86,7 @@ Yazı içeriği buraya gelecek...
 | `categories`  | Kategoriler | Örnek: `["Yazılım"]` |
 | `tags`        | Etiketler | Örnek: `["hugo", "github"]` |
 | `image`       | Kapak görseli (isteğe bağlı) | Kullanmıyorsan `""` bırak. |
+| `projeler`    | Yazıyı bir projeyle ilişkilendirir (isteğe bağlı) | Proje dosyasının adı: `projeler: ["kartvizit"]`. Ayrıntı için aşağıdaki "Projeler" bölümüne bak. |
 
 ## 4. Yazıyı yaz
 
@@ -152,6 +153,49 @@ Eski hali görünüyorsa sayfayı **Ctrl+F5** ile yenile.
 
 ---
 
+## Projeler: yazıyı projeye bağlamak ve yeni proje eklemek
+
+### Yazıyı bir projeye bağlamak
+
+Yazının front matter'ına `projeler` alanını ekle ve değer olarak projenin **dosya adını** (uzantısız) yaz:
+
+```yaml
+projeler: ["kartvizit"]
+```
+
+Yazı yayınlandığında (`draft: false`), `content/<dil>/projects/kartvizit.md` sayfasının altında "Bu projeyle ilgili yazılar" listesinde görünür. İlgili yazı yoksa bu bölüm hiç gösterilmez. Bir yazı birden fazla projeye bağlanabilir: `projeler: ["kartvizit", "heartwood"]`.
+
+### Yeni proje eklemek
+
+1. `content/tr/projects/<proje-adi>.md` dosyasını oluştur. İngilizce sürümü için `content/en/projects/` altında **aynı dosya adını** kullan.
+2. Hugo çalışıyorsa: `hugo new content/tr/projects/<proje-adi>.md --kind projects`. Çalışmıyorsa aşağıdaki şablonu yapıştır:
+
+```yaml
+---
+title: "Proje Adı"
+description: "Projenin 1-2 cümlelik özeti."
+weight: 100            # küçük olan üstte görünür
+status: "in-progress"  # live | in-progress | coming-soon | archived
+project_type: "product"        # product | client | open-source | lab
+role: ""
+year: ""
+stack: []
+cover: ""              # isteğe bağlı, ör. /images/projects/ad/kapak.jpg
+links:                 # boş bırakılanlar gösterilmez
+  live: ""
+  repo: ""
+  demo: ""
+source: "closed"       # open | closed (closed ise "Kaynak kodu kapalı" notu çıkar)
+---
+
+Proje anlatımı (vaka çalışması) buraya.
+```
+
+- `status: "archived"` olan projeler listede "Önceki projeler" başlığı altında en altta gösterilir.
+- Rozet etiketleri (Canlı, Geliştiriliyor, Ürün vb.) `i18n/tr.yaml` ve `i18n/en.yaml` dosyalarındadır.
+
+---
+
 ## Sorun giderme
 
 | Belirti | Olası neden | Çözüm |
@@ -167,3 +211,22 @@ Eski hali görünüyorsa sayfayı **Ctrl+F5** ile yenile.
 
 - **Güncellemek:** Dosyayı düzenle, sonra commit'le ve push'la.
 - **Yayından kaldırmak:** `draft: true` yap ya da dosyayı sil, sonra commit'le ve push'la.
+
+---
+
+## Sürümleme
+
+Site [SemVer](https://semver.org/lang/tr/) (MAJOR.MINOR.PATCH) kullanır. Blog yazıları tek başına sürüm artışı gerektirmez.
+
+- **MAJOR** (2.0.0): Site yapısı veya URL değişir, eski bağlantılar bozulur.
+- **MINOR** (1.2.0): Yeni bölüm, özellik veya sayfa eklenir.
+- **PATCH** (1.1.1): Hata düzeltmesi, metin düzeltmesi, stil ayarı.
+
+Sürüm değiştirirken aynı commit içinde hem `CHANGELOG.md` dosyasına yeni sürüm bölümünü ekle hem de `config/_default/params.toml` içindeki `version` değerini güncelle.
+
+Değişiklik ana dala birleştirildikten sonra etiketle ve gönder:
+
+```bash
+git tag -a v1.1.0 -m "v1.1.0"
+git push origin v1.1.0
+```
