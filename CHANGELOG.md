@@ -6,6 +6,9 @@ Sürüm numarası MAJOR.MINOR.PATCH biçimindedir: MAJOR = site yapısı veya UR
 
 ## [1.1.1] - 2026-12-01
 
+### Değiştirildi
+- Proje kartlarında kullanılan teknolojiler sağ alta, proje türü sol alta taşındı.
+
 ### Düzeltildi
 - Karanlık modda "Canlı" durum yazısı artık ana metin renginde.
 - Proje kartlarının iç boşlukları artırıldı.
