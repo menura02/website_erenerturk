@@ -1,8 +1,0 @@
-Add honeypot field to contact forms to prevent spam / İletişim formlarına spam koruması için honeypot eklendi
-
-- Added a hidden `_gotcha` input field to the Turkish and English contact forms.
-- This honeypot field acts as a trap to filter out spam bot submissions without affecting legitimate users.
-
-TR:
-- Türkçe ve İngilizce iletişim formlarına gizli (hidden) `_gotcha` girdi alanı eklendi.
-- Bu honeypot yöntemi, gerçek kullanıcı deneyimini etkilemeden otomatik spam botlarının form gönderimlerini tespit edip engellemeye yardımcı olacak.
