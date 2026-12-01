@@ -1,0 +1,28 @@
+{{ define "content" }}
+<div class="content-margin">
+  <h1>{{ .Title }}</h1>
+  {{- if .Content }}
+  {{- partial "content.html" (dict "ctx" . "content" .Content) -}}
+  {{- end }}
+
+  {{- $active := where .Pages "Params.status" "ne" "archived" -}}
+  {{- $archived := where .Pages "Params.status" "eq" "archived" -}}
+
+  {{- if $active }}
+  <div class="project-rows">
+    {{- range $active.ByWeight }}
+    {{ partial "project-card.html" . }}
+    {{- end }}
+  </div>
+  {{- end }}
+
+  {{- if $archived }}
+  <h2 class="projects-heading">{{ i18n "project_earlier" }}</h2>
+  <div class="project-rows">
+    {{- range $archived.ByWeight }}
+    {{ partial "project-card.html" . }}
+    {{- end }}
+  </div>
+  {{- end }}
+</div>
+{{ end }}

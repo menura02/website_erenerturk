@@ -1,0 +1,10 @@
+{{ define "content" }}
+<div class="content-margin">
+  {{- $project := site.GetPage (printf "/projects/%s" .Data.Term) -}}
+  <h1>{{ with $project }}{{ .Title }}{{ else }}{{ .Title }}{{ end }}</h1>
+  {{- with $project }}
+  <p><a href="{{ .RelPermalink }}" class="project-link">{{ i18n "project_view_case" }} &rarr;</a></p>
+  {{- end }}
+  {{- partial "list.html" (dict "pages" .Pages "show_date" true "group_by_year" false) -}}
+</div>
+{{ end }}

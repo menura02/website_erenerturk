@@ -1,0 +1,10 @@
+{{- /* Status dot + kind as quiet muted text. Context: a project page. */ -}}
+{{- $status := .Params.status -}}
+{{- $kind := .Params.project_type -}}
+{{- if or $status $kind }}
+<p class="project-meta">
+  {{- with $status }}<span class="project-status project-status--{{ . }}">{{ i18n (printf "project_status_%s" .) | default . }}</span>{{ end -}}
+  {{- if and $status $kind }} &middot; {{ end -}}
+  {{- with $kind }}<span>{{ i18n (printf "project_kind_%s" .) | default . }}</span>{{ end -}}
+</p>
+{{- end }}

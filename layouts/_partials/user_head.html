@@ -1,3 +1,9 @@
 {{- if hugo.IsProduction }}
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "483d5c3d842349b5a42b00792ea0cbef"}'></script><!-- End Cloudflare Web Analytics -->
 {{- end }}
+{{- if or (eq .Section "projects") (eq .Type "projeler") }}
+{{- with resources.Get "css/projects.css" }}
+{{- $css := . | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- end }}
+{{- end }}

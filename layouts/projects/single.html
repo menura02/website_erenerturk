@@ -1,0 +1,44 @@
+{{ define "content" }}
+<div class="content-margin">
+  <p><a href="{{ .Parent.RelPermalink }}" class="project-link project-link--secondary">&larr; {{ i18n "project_back" }}</a></p>
+
+  <div class="project-header">
+    {{ partial "project-meta.html" . }}
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="project-desc">{{ . }}</p>
+    {{- end }}
+    {{- with .Params.cover }}
+    <img class="project-cover" src="{{ . | relURL }}" alt="{{ $.Title }}">
+    {{- end }}
+    {{- if or .Params.role .Params.year .Params.stack }}
+    <dl class="project-facts">
+      {{- with .Params.role }}
+      <dt>{{ i18n "project_role" }}</dt><dd>{{ . }}</dd>
+      {{- end }}
+      {{- with .Params.year }}
+      <dt>{{ i18n "project_year" }}</dt><dd>{{ . }}</dd>
+      {{- end }}
+      {{- with .Params.stack }}
+      <dt>{{ i18n "project_stack" }}</dt>
+      <dd><div class="project-tech-stack" lang="en">{{ range . }}<span class="project-badge">{{ . }}</span>{{ end }}</div></dd>
+      {{- end }}
+    </dl>
+    {{- end }}
+    {{ partial "project-links.html" . }}
+  </div>
+
+  {{- if .Content }}
+  {{- partial "content.html" (dict "ctx" . "content" .Content) -}}
+  {{- end }}
+
+  {{- $slug := .File.ContentBaseName -}}
+  {{- $posts := where (where site.RegularPages "Section" "posts") "Params.projeler" "intersect" (slice $slug) -}}
+  {{- if $posts }}
+  <section class="project-related">
+    <h2>{{ i18n "project_related_posts" }}</h2>
+    {{- partial "list.html" (dict "pages" $posts "show_date" true "group_by_year" false) -}}
+  </section>
+  {{- end }}
+</div>
+{{ end }}
