@@ -10,9 +10,9 @@ stack: ["Python", "Flask", "MS SQL"]
 cover: ""
 links:
   live: ""
-  repo: "https://github.com/menura02/attendance_app"
+  repo: ""
   demo: ""
-source: "open"
+source: "closed"
 ---
 
-This project is archived. See the links above for details.
+This project is archived. I built it during my internship at Ototrim, so its source code is not public.

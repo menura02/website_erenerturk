@@ -10,9 +10,9 @@ stack: ["Python", "Flask", "MS SQL"]
 cover: ""
 links:
   live: ""
-  repo: "https://github.com/menura02/attendance_app"
+  repo: ""
   demo: ""
-source: "open"
+source: "closed"
 ---
 
-Bu proje arşivdedir. Ayrıntılar için yukarıdaki bağlantılara bakabilirsiniz.
+Bu proje arşivdedir. Ototrim stajımda geliştirdiğim için kaynak kodu herkese açık değildir.

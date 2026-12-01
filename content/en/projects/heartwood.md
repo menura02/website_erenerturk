@@ -10,8 +10,7 @@ stack: ["TypeScript", "Node.js", "Matrix"]
 cover: ""
 links:
   live: ""
-  # TODO (Eren): put the Heartwood repository URL here.
-  repo: ""
+  repo: "https://github.com/menura02/heartwood"
   demo: ""
 source: "open"
 ---
