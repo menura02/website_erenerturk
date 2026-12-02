@@ -1,0 +1,6 @@
+{{- $path := strings.TrimPrefix "/" (.Get 0) -}}
+{{- $svg := readFile (printf "static/%s" $path) -}}
+{{- $label := .Get 1 -}}
+<div class="diagram-wrap" role="region" tabindex="0"{{ with $label }} aria-label="{{ . }}"{{ end }}>
+  {{ $svg | safeHTML }}
+</div>

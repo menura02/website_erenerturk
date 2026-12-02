@@ -31,3 +31,95 @@ html[data-theme="dark"] .brand .site-logo-light {
 html[data-theme="dark"] .brand .site-logo-dark {
   display: block;
 }
+
+/* Inline SVG diagrams (light & dark mode) */
+:root {
+  --d-bg: #f8fafc;
+  --d-surface: #ffffff;
+  --d-border: #cbd5e1;
+  --d-border-strong: #334155;
+  --d-border-soft: #94a3b8;
+  --d-divider: #e2e8f0;
+  --d-text: #0f172a;
+  --d-text-sub: #334155;
+  --d-muted: #475569;
+  --d-subtle: #64748b;
+  --d-header-bg: #1e293b;
+  --d-header-fg: #ffffff;
+  --d-arrow: #64748b;
+  --d-badge-slate-bg: #f1f5f9;
+  --d-badge-slate-fg: #334155;
+  --d-badge-teal-bg: #ccfbf1;
+  --d-badge-teal-fg: #0f766e;
+  --d-badge-blue-bg: #dbeafe;
+  --d-badge-blue-fg: #1d4ed8;
+  --d-pill-ok-bg: #ecfdf5;
+  --d-pill-ok-border: #6ee7b7;
+  --d-pill-ok-fg: #065f46;
+  --d-pill-warn-bg: #fffbeb;
+  --d-pill-warn-border: #fcd34d;
+  --d-pill-warn-fg: #92400e;
+  --d-pill-err-bg: #fef2f2;
+  --d-pill-err-border: #fca5a5;
+  --d-pill-err-fg: #991b1b;
+}
+
+html[data-theme="dark"] {
+  --d-bg: #2b2b2b;
+  --d-surface: #383838;
+  --d-border: #525252;
+  --d-border-strong: #737373;
+  --d-border-soft: #636363;
+  --d-divider: #494949;
+  --d-text: #ededed;
+  --d-text-sub: #d4d4d4;
+  --d-muted: #a3a3a3;
+  --d-subtle: #8b8b8b;
+  --d-header-bg: #494949;
+  --d-header-fg: #f5f5f5;
+  --d-arrow: #a3a3a3;
+  --d-badge-slate-bg: #494949;
+  --d-badge-slate-fg: #e5e5e5;
+  --d-badge-teal-bg: #134e4a;
+  --d-badge-teal-fg: #5eead4;
+  --d-badge-blue-bg: #1e3a8a;
+  --d-badge-blue-fg: #93c5fd;
+  --d-pill-ok-bg: #064e3b;
+  --d-pill-ok-border: #059669;
+  --d-pill-ok-fg: #a7f3d0;
+  --d-pill-warn-bg: #451a03;
+  --d-pill-warn-border: #d97706;
+  --d-pill-warn-fg: #fde68a;
+  --d-pill-err-bg: #450a0a;
+  --d-pill-err-border: #dc2626;
+  --d-pill-err-fg: #fecaca;
+}
+
+.diagram-wrap {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.diagram-wrap:focus-visible {
+  outline: 2px solid var(--d-arrow, #64748b);
+  outline-offset: 2px;
+}
+
+.diagram-wrap svg {
+  display: block;
+  width: 100%;
+  min-width: 720px; /* keep text legible on phones; wrapper scrolls horizontally */
+  height: auto;
+}
+
+/* Keep anchored headings clear of the top edge / navbar when jumping from TOC */
+section[id],
+h1[id],
+h2[id],
+h3[id],
+h4[id],
+h5[id],
+h6[id] {
+  scroll-margin-top: 4.5rem;
+}
