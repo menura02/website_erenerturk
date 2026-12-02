@@ -16,7 +16,7 @@ Sürüm numarası MAJOR.MINOR.PATCH biçimindedir: MAJOR = site yapısı veya UR
 - DLP yazısına TLS incelemesi, üretken yapay zekâ araçları, EDM / Luhn doğrulama / OCR / ML sınıflandırıcılar, SIEM/SOAR, fail-open / fail-closed ve "DLP, CASB ve DSPM farkı" SSS maddesi eklendi.
 
 ### Değiştirildi
-- Bülten formu: İngilizce sürümdeki varsayılan "Signup for news and special offers!" yazısı kaldırıldı; e-posta alanında örnek adres gösterilir (`you@example.com` / `adiniz@example.com`), soluk renkte.
+- Bülten formu: açıklama kısaltıldı ("Get notified about new posts." / "Yeni yazılardan haberdar ol."), varsayılan "Signup for news and special offers!" yazısı kaldırıldı; e-posta alanında örnek adres gösterilir (`you@example.com` / `adiniz@example.com`), soluk renkte.
 - DLP yazısının mevzuat bölümü iki dilde de Türkiye (KVKK), ABD (CCPA/CPRA, HIPAA, eyalet bildirim kanunları, SEC) ve AB (GDPR, NIS2) alt başlıklarına ayrıldı; bildirim süreleri ve kaynak bağlantıları eşitlendi.
 - DLP yazısının başlığı arama için "What Is DLP (Data Loss Prevention)?" / "DLP (Veri Kaybını Önleme) Nedir?" oldu; açıklamalar yenilendi, tekrar eden cümleler ve gereksiz temkinli ifadeler azaltıldı; EN ve TR sürümler eşitlendi.
 - Diyagramlar dar ekranlarda en az 720 px genişlikte kalır ve kendi içinde yatay kaydırılır; telefonda yazılar okunur.
