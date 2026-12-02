@@ -24,3 +24,7 @@ posts_coming_soon:
   other: "Coming soon"
 posts_coming_soon_text:
   other: "I am working on the first posts."
+
+post_reading_time:
+  other: "{{ .Count }}-minute read"
+post_last_updated: "Last updated"

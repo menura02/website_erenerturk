@@ -132,3 +132,15 @@ h6[id] {
   margin: 0;
   line-height: 1.25;
 }
+
+.post-meta {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+
+/* Theme sets `ol li { list-style: decimal }`, which also numbers bullet lists nested in an ol */
+ol ul > li {
+  list-style-type: inherit;
+}

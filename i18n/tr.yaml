@@ -24,3 +24,7 @@ posts_coming_soon:
   other: "Çok yakında"
 posts_coming_soon_text:
   other: "İlk yazılar hazırlanıyor."
+
+post_reading_time:
+  other: "Okuma süresi: {{ .Count }} dakika"
+post_last_updated: "Son güncelleme"
