@@ -123,3 +123,12 @@ h5[id],
 h6[id] {
   scroll-margin-top: 4.5rem;
 }
+
+/* Post title (theme's single layout does not render one) */
+.post-header {
+  margin-bottom: 1.5rem;
+}
+.post-title {
+  margin: 0;
+  line-height: 1.25;
+}

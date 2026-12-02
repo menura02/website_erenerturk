@@ -17,6 +17,7 @@ Sürüm numarası MAJOR.MINOR.PATCH biçimindedir: MAJOR = site yapısı veya UR
 - `.gitignore` Hugo'ya göre sadeleştirildi; `.hugo_build.lock` artık izlenmiyor.
 
 ### Düzeltildi
+- Yazı sayfalarında başlık görünmüyordu; artık yazının başında `h1` olarak gösteriliyor.
 - Türkçe DLP yazısındaki olmayan dosyalara işaret eden iki kırık görsel kaldırıldı.
 
 ### Kaldırıldı
