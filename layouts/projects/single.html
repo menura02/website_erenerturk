@@ -32,7 +32,7 @@
   {{- partial "content.html" (dict "ctx" . "content" .Content) -}}
   {{- end }}
 
-  {{- $slug := .File.ContentBaseName -}}
+  {{- $slug := .TranslationKey -}}
   {{- $posts := where (where site.RegularPages "Section" "posts") "Params.projeler" "intersect" (slice $slug) -}}
   {{- if $posts }}
   <section class="project-related">

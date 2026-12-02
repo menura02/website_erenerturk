@@ -1,6 +1,8 @@
 {{ define "content" }}
 <div class="content-margin">
-  {{- $project := site.GetPage (printf "/projects/%s" .Data.Term) -}}
+  {{- $matches := where site.RegularPages "TranslationKey" .Data.Term -}}
+  {{- $project := false -}}
+  {{- with $matches }}{{ $project = index . 0 }}{{ end -}}
   <h1>{{ with $project }}{{ .Title }}{{ else }}{{ .Title }}{{ end }}</h1>
   {{- with $project }}
   <p><a href="{{ .RelPermalink }}" class="project-link">{{ i18n "project_view_case" }} &rarr;</a></p>
