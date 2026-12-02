@@ -1,6 +1,7 @@
 ---
 slug: "business-card"
 translationKey: "kartvizit"
+aliases: ["/projects/kartvizit/"]
 title: "Kartvizit"
 description: "A digital business card: scanning the QR code opens a profile page, saves the contact to the phone, and lets the visitor leave their own details."
 weight: 40

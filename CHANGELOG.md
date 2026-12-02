@@ -16,6 +16,7 @@ Sürüm numarası MAJOR.MINOR.PATCH biçimindedir: MAJOR = site yapısı veya UR
 - DLP yazısına TLS incelemesi, üretken yapay zekâ araçları, EDM / Luhn doğrulama / OCR / ML sınıflandırıcılar, SIEM/SOAR, fail-open / fail-closed ve "DLP, CASB ve DSPM farkı" SSS maddesi eklendi.
 
 ### Değiştirildi
+- İçerik dosyaları `-tr` / `-en` sonekleriyle yeniden adlandırıldı; sayfalar dile özgü adresler (slug) kullanır, çeviriler `translationKey` ile bağlıdır (ör. `/tr/iletisim/`, `/tr/bulten/`, `/en/thank-you/`, İngilizce proje adresleri).
 - Bülten formu: açıklama kısaltıldı ("Get notified about new posts." / "Yeni yazılardan haberdar ol."), varsayılan "Signup for news and special offers!" yazısı kaldırıldı; e-posta alanında örnek adres gösterilir (`you@example.com` / `adiniz@example.com`), soluk renkte.
 - DLP yazısının mevzuat bölümü iki dilde de Türkiye (KVKK), ABD (CCPA/CPRA, HIPAA, eyalet bildirim kanunları, SEC) ve AB (GDPR, NIS2) alt başlıklarına ayrıldı; bildirim süreleri ve kaynak bağlantıları eşitlendi.
 - DLP yazısının başlığı arama için "What Is DLP (Data Loss Prevention)?" / "DLP (Veri Kaybını Önleme) Nedir?" oldu; açıklamalar yenilendi, tekrar eden cümleler ve gereksiz temkinli ifadeler azaltıldı; EN ve TR sürümler eşitlendi.
@@ -24,6 +25,7 @@ Sürüm numarası MAJOR.MINOR.PATCH biçimindedir: MAJOR = site yapısı veya UR
 - `.gitignore` Hugo'ya göre sadeleştirildi; `.hugo_build.lock` artık izlenmiyor.
 
 ### Düzeltildi
+- İçerik dosyaları dile göre yeniden adlandırılınca değişen 8 eski adres (5 İngilizce proje sayfası, `/en/thanks/`, `/tr/contact/`, `/tr/newsletter/`) yeni adreslerine yönlendirilir; kökteki eski `/contact/` ve `/newsletter/` yönlendirmeleri doğrudan `/tr/iletisim/` ve `/tr/bulten/` sayfalarına gider.
 - Numaralı listenin içindeki madde işaretli alt listeler de numaralı görünüyordu (tema kuralı); artık madde işaretiyle gösterilir.
 - Yazının başına elle yazılan, zamanla eskiyen okuma süresi / tarih satırı kaldırıldı.
 - Yazı sayfalarında başlık görünmüyordu; artık yazının başında `h1` olarak gösteriliyor.

@@ -1,6 +1,7 @@
 ---
 slug: "personal-website"
 translationKey: "kisisel-website"
+aliases: ["/projects/kisisel-website/"]
 title: "Personal Website"
 description: "A static web page hosting my personal projects and articles."
 weight: 150

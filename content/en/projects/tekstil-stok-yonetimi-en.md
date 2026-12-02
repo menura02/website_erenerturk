@@ -1,6 +1,7 @@
 ---
 slug: "textile-inventory-management"
 translationKey: "tekstil-stok-yonetimi"
+aliases: ["/projects/tekstil-stok-yonetimi/"]
 title: "Textile Inventory Management"
 description: "A web application that digitizes all production and inventory processes of a textile company, from yarn purchasing and weaving to fabric dyeing and sales, featuring admin and user authorizations."
 weight: 120

@@ -1,6 +1,7 @@
 ---
 slug: "thank-you"
 translationKey: "thanks"
+aliases: ["/thanks/"]
 title: "Thank You"
 date: 2026-11-17T09:00:00+03:00
 draft: false

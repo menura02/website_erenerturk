@@ -1,6 +1,7 @@
 ---
 slug: "flexible-shift-tracking"
 translationKey: "esnek-mesai-takip"
+aliases: ["/projects/esnek-mesai-takip/"]
 title: "Flexible Shift Tracking System"
 description: "A Flask-based system that automates internal flexible working hours, calculates shifts/overtime with data fetched from devices, and centralizes all personnel leave tracking."
 weight: 140
