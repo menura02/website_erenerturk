@@ -4,6 +4,18 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) biçimini izle
 
 Sürüm numarası MAJOR.MINOR.PATCH biçimindedir: MAJOR = site yapısı veya URL değişikliği (mevcut bağlantıları bozar), MINOR = yeni bölüm, özellik veya sayfa, PATCH = hata düzeltmesi, metin düzeltmesi, stil ayarı. Tek başına blog yazıları sürüm artışı gerektirmez.
 
+## [1.3.0] - 2026-12-02
+
+### Eklendi
+- Yayında yazı yokken yazılar sayfasında "Çok yakında / Coming soon" mesajı.
+- Ubuntu terminal istemi biçiminde logo: `eren@erturk:~$` (Ubuntu Sans Mono, yeşil `$`). Menüdeki "Eren Ertürk" yazısının yerini alır; açık temada koyu (`static/logo.svg`), koyu temada açık renk (`static/logo-dark.svg`) sürüm gösterilir.
+
+### Değiştirildi
+- Ana sayfadaki "Neler Yapıyorum" kutuları güncel projelere göre yeniden yazıldı; emojiler yerine terminal yolu etiketleri (`~/web`, `~/security`, `~/tools`).
+- Favicon "ee_" monogramından `~/` işaretine geçti (`~` ve terminal yeşili `/`); 16 px'te daha belirgin. Açık temada açık, koyu temada koyu renkli: `favicon.svg` sistem temasına göre değişir; `favicon.ico` (16/32/48 px) ve `apple-touch-icon.png` açık sürümdür.
+- Tarayıcı arayüz rengi (`theme-color`) açık/koyu sistem temasına göre ayarlanır.
+- `design/favicon.pen`: logo ve favicon taslak panoları eklendi.
+
 ## [1.2.0] - 2026-12-01
 
 ### Eklendi
