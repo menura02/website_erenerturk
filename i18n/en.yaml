@@ -19,3 +19,8 @@ project_related_posts: "Posts about this project"
 project_all_projects: "All projects"
 project_back: "Back to projects"
 project_posts_about: "Project posts"
+
+posts_coming_soon:
+  other: "Coming soon"
+posts_coming_soon_text:
+  other: "I am working on the first posts."

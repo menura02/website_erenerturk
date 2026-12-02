@@ -1,2 +1,33 @@
 html[data-theme="dark"] {
 }
+
+/* Header logo (static/logo.svg) replaces the text site title */
+.brand a:has(.site-logo) {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+  text-decoration: none;
+}
+
+.brand .site-logo {
+  /* 22px text (old title size); shrinks only when the header would wrap to two rows */
+  --logo-h: min(26.28px, calc(14.119vw - 29px));
+  display: block;
+  height: var(--logo-h);
+  width: auto;
+  /* Puts the logo's text baseline where the old text title's baseline was */
+  position: relative;
+  top: calc(10.45px - 0.2907 * var(--logo-h));
+}
+
+.brand .site-logo-dark {
+  display: none;
+}
+
+html[data-theme="dark"] .brand .site-logo-light {
+  display: none;
+}
+
+html[data-theme="dark"] .brand .site-logo-dark {
+  display: block;
+}

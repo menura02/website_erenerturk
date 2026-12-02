@@ -11,14 +11,14 @@ hero:
 features:
   title: "What I Do"
   items:
-    - icon: "⚙️"
-      title: "Web & Database Systems"
-      desc: "I developed ERP architectures and automation systems with role-based access control (RBAC) using PHP, MySQL, and static site generators (Hugo)."
-    - icon: "💻"
-      title: "Algorithms & Core Tools"
-      desc: "Leveraging regular expressions (Regex) and formal language theory, I built independent Lexer and Parser analyzers from scratch without external dependencies."
-    - icon: "🛡️"
-      title: "Cybersecurity Research"
-      desc: "After building and understanding the nature of web systems firsthand, my current focus is on theoretical cybersecurity fundamentals and understanding system vulnerabilities."
+    - icon: "~/web"
+      title: "Web Products & Client Sites"
+      desc: "I build bilingual marketing sites with Astro, React and TypeScript, and products on Cloudflare Workers and Supabase. For example: the Biteflow site and Kartvizit, a digital business card."
+    - icon: "~/security"
+      title: "Security & Privacy"
+      desc: "I am working on an end-to-end encrypted Matrix terminal client (Heartwood) and a DLP lab that inspects file uploads over ICAP."
+    - icon: "~/tools"
+      title: "Systems & Tools"
+      desc: "I built a textile inventory system with user roles in PHP/MySQL, a work-hours tracker in Flask, and a Lexer/Parser written from scratch."
 more_title: "More About Me"
 ---
