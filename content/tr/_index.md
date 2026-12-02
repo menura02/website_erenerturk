@@ -11,14 +11,14 @@ hero:
 features:
   title: "Neler Yapıyorum?"
   items:
-    - icon: "⚙️"
-      title: "Web ve Veritabanı Sistemleri"
-      desc: "PHP, MySQL ve statik site oluşturucuları (Hugo) kullanarak; rol bazlı erişim denetimi (RBAC) içeren ERP mimarileri ve otomasyon sistemleri geliştirdim."
-    - icon: "💻"
-      title: "Algoritma ve Çekirdek Araçlar"
-      desc: "Düzenli ifadeler (Regex) ve formel diller teorisinden faydalanarak, dışa bağımlı olmayan Sözcük (Lexer) ve Sözdizimi (Parser) analizörleri inşa ettim."
-    - icon: "🛡️"
-      title: "Siber Güvenlik Araştırmaları"
-      desc: "Web sistemlerinin ve veritabanı akışlarının doğasını bizzat kodlayarak deneyimledikten sonra, teorik siber güvenlik altyapısı ve sistem zafiyetlerinin mantığı üzerine odaklanıyorum."
+    - icon: "~/web"
+      title: "Web Ürünleri ve Müşteri Siteleri"
+      desc: "Astro, React ve TypeScript ile iki dilli tanıtım siteleri; Cloudflare Workers ve Supabase üzerinde ürünler geliştiriyorum. Örnek: Biteflow tanıtım sitesi, Kartvizit."
+    - icon: "~/security"
+      title: "Güvenlik ve Gizlilik"
+      desc: "Uçtan uca şifreli bir Matrix terminal istemcisi (Heartwood) ve ICAP ile dosya yüklemelerini inceleyen bir DLP laboratuvarı üzerinde çalışıyorum."
+    - icon: "~/tools"
+      title: "Sistemler ve Araçlar"
+      desc: "PHP/MySQL ile yetkilendirmeli stok yönetimi, Flask ile mesai takibi ve sıfırdan yazılmış bir Lexer/Parser geliştirdim."
 more_title: "Daha Fazlası"
 ---
