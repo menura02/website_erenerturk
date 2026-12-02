@@ -19,3 +19,8 @@ project_related_posts: "Bu projeyle ilgili yazılar"
 project_all_projects: "Tüm projeler"
 project_back: "Projelere dön"
 project_posts_about: "Proje yazıları"
+
+posts_coming_soon:
+  other: "Çok yakında"
+posts_coming_soon_text:
+  other: "İlk yazılar hazırlanıyor."

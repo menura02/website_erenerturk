@@ -6,6 +6,13 @@
     </div>
 {{ end }}
 
+{{ if .Pages }}
 {{ partial "postcard/layout.html" (dict "pages" .Pages "ctx" .) }}
+{{ else }}
+<div class="content-margin" style="text-align: center; padding: 6rem 1rem;">
+    <h2>{{ i18n "posts_coming_soon" }}</h2>
+    <p style="color: var(--color-text-secondary);">{{ i18n "posts_coming_soon_text" }}</p>
+</div>
+{{ end }}
 
 {{ end }}
