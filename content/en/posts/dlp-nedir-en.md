@@ -4,7 +4,7 @@ translationKey: "dlp-nedir"
 title: "What Is DLP (Data Loss Prevention)?"
 date: 2026-12-02T11:32:00+03:00
 draft: false
-description: "How DLP works, where it applies, what it protects and where it falls short, with an example policy and U.S./EU regulatory context."
+description: "How DLP works, where it applies, what it protects and where it falls short, with an example policy and Türkiye/U.S./EU regulations."
 categories: ["Cybersecurity"]
 tags: ["DLP", "data security", "cybersecurity"]
 images: ["images/og/what-is-dlp-en.png"]
@@ -130,15 +130,19 @@ To see the network layer in practice, I built the [Network DLP Lab]({{< relref "
 
 ## Regulations and organizational responsibility
 
+### Türkiye
+
+The **Personal Data Protection Law No. 6698 (KVKK)** applies to anyone who processes personal data of individuals in Türkiye. It requires data controllers to take the technical and administrative measures needed to keep personal data secure. If personal data is obtained unlawfully, the data controller must notify the Personal Data Protection Board and the affected individuals; under Board Decision 2019/10, the Board must be notified without delay and within 72 hours at the latest after the breach is discovered. Since June 2024, transfers of personal data abroad have been governed by amended rules that rely on adequacy decisions or appropriate safeguards such as standard contracts, which matters when DLP policies cover cloud services hosted outside Türkiye. Administrative fines are set by the law and revalued every year.
+
 ### United States
 
-The United States has a combination of federal, state, and sector-specific privacy requirements rather than one general privacy law covering all data. The **CCPA, as amended by the CPRA**, applies to businesses that meet its scope and thresholds and handle California residents' personal information. **HIPAA** applies to certain covered entities and business associates when they handle protected health information. State breach-notification laws may also apply.
+The United States has no single general privacy law; obligations come from a mix of federal, state, and sector-specific rules. The **CCPA, as amended by the CPRA**, applies to businesses that meet its thresholds and handle California residents' personal information, and requires reasonable security. **HIPAA** applies to covered entities and business associates handling protected health information: its Security Rule requires safeguards, and its Breach Notification Rule requires notifying affected individuals without unreasonable delay and no later than 60 days after discovery. Every state also has its own breach-notification law, and public companies must disclose material cybersecurity incidents to the SEC within four business days of determining materiality.
 
 ### European Union
 
-The **GDPR** applies to organizations established in the EU and, in certain circumstances, organizations outside the EU that offer goods or services to people in the EU or monitor their behavior. It requires appropriate security measures. When a personal data breach is reportable, the supervisory authority generally must be notified within 72 hours of the organization becoming aware of it, unless the breach is unlikely to create a risk to individuals. Affected individuals must be informed without undue delay when the breach is likely to result in a high risk. Certain GDPR infringements can result in fines of up to €20 million or 4% of the organization's total worldwide annual turnover, whichever is higher.
+The **GDPR** applies to organizations established in the EU and, in certain cases, to organizations outside the EU that offer goods or services to people in the EU or monitor their behavior. It requires appropriate security measures. A reportable personal data breach must be notified to the supervisory authority within 72 hours of becoming aware of it, unless it is unlikely to create a risk to individuals; affected individuals must be informed without undue delay when the risk is high. Certain infringements can lead to fines of up to €20 million or 4% of worldwide annual turnover, whichever is higher. For essential and important entities, the **NIS2 Directive** adds incident reporting duties: an early warning within 24 hours and a notification within 72 hours.
 
-DLP can support an organization's security controls, but it does not by itself establish compliance. The applicable rules and potential consequences depend on the organization's activities, the data involved, and the circumstances of an incident. This section is general information, not legal advice. See the [California Attorney General's CCPA guidance](https://oag.ca.gov/privacy/ccpa), [U.S. HHS HIPAA resources](https://www.hhs.gov/hipaa/for-professionals/index.html), and the [official GDPR text](https://eur-lex.europa.eu/eli/reg/2016/679/oj).
+DLP can support these security obligations, but it does not establish compliance on its own. Which rules apply, and what the consequences of an incident are, depend on the organization's activities, the data involved, and the circumstances. This section is general information, not legal advice. Sources: [KVKK (Law No. 6698)](https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6698.pdf), [KVKK data breach notification](https://www.kvkk.gov.tr/Icerik/5362/Veri-Ihlali-Bildirimi), [California Attorney General's CCPA guidance](https://oag.ca.gov/privacy/ccpa), [U.S. HHS HIPAA resources](https://www.hhs.gov/hipaa/for-professionals/index.html), [official GDPR text](https://eur-lex.europa.eu/eli/reg/2016/679/oj), [NIS2 Directive](https://eur-lex.europa.eu/eli/dir/2022/2555/oj).
 
 ## Frequently asked questions
 
