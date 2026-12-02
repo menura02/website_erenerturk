@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 280" width="100%" role="img" aria-labelledby="dlp-wf-title dlp-wf-desc">
+  <title id="dlp-wf-title">How a DLP Workflow Operates</title>
+  <desc id="dlp-wf-desc">Flowchart showing Content or Activity entering Match, then Protect policy decisions (Allow or log, Warn or request approval, Block or send for review), and finally Review and respond.</desc>
+
+  <defs>
+    <marker id="dlp-wf-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--d-arrow, #64748b)"/>
+    </marker>
+  </defs>
+
+  <!-- Card background -->
+  <rect x="1" y="1" width="818" height="278" rx="12" fill="var(--d-bg, #f8fafc)" stroke="var(--d-border, #cbd5e1)" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="34" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="var(--d-text, #0f172a)">How DLP Evaluates an Action</text>
+  <text x="28" y="53" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="var(--d-muted, #475569)">Three-stage workflow from detection to policy enforcement and review</text>
+
+  <!-- Input Box -->
+  <rect x="28" y="102" width="128" height="84" rx="8" fill="var(--d-surface, #ffffff)" stroke="var(--d-border-soft, #94a3b8)" stroke-width="1.5"/>
+  <text x="92" y="132" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="var(--d-text, #0f172a)">Content or</text>
+  <text x="92" y="148" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="var(--d-text, #0f172a)">Activity</text>
+  <text x="92" y="168" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="var(--d-subtle, #64748b)">Email, upload, copy</text>
+
+  <line x1="156" y1="144" x2="184" y2="144" stroke="var(--d-arrow, #64748b)" stroke-width="1.8" marker-end="url(#dlp-wf-arrow)"/>
+
+  <!-- Stage 1: Match -->
+  <rect x="190" y="84" width="176" height="120" rx="8" fill="var(--d-surface, #ffffff)" stroke="var(--d-border-strong, #334155)" stroke-width="1.5"/>
+  <rect x="190" y="84" width="176" height="26" rx="8" fill="var(--d-header-bg, #1e293b)"/>
+  <rect x="190" y="102" width="176" height="8" fill="var(--d-header-bg, #1e293b)"/>
+  <text x="278" y="101" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="var(--d-header-fg, #ffffff)">1. Match</text>
+  <text x="204" y="132" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="var(--d-text-sub, #334155)">• Patterns &amp; keywords</text>
+  <text x="204" y="152" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="var(--d-text-sub, #334155)">• Labels &amp; metadata</text>
+  <text x="204" y="172" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="var(--d-text-sub, #334155)">• Data fingerprints</text>
+  <text x="204" y="192" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="var(--d-subtle, #64748b)">Compare with rules</text>
+
+  <line x1="366" y1="144" x2="394" y2="144" stroke="var(--d-arrow, #64748b)" stroke-width="1.8" marker-end="url(#dlp-wf-arrow)"/>
+
+  <!-- Stage 2: Protect -->
+  <rect x="400" y="72" width="218" height="168" rx="8" fill="var(--d-surface, #ffffff)" stroke="var(--d-border-strong, #334155)" stroke-width="1.5"/>
+  <rect x="400" y="72" width="218" height="26" rx="8" fill="var(--d-header-bg, #1e293b)"/>
+  <rect x="400" y="90" width="218" height="8" fill="var(--d-header-bg, #1e293b)"/>
+  <text x="509" y="89" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="var(--d-header-fg, #ffffff)">2. Protect (Policy Decision)</text>
+
+  <!-- Decision pills -->
+  <rect x="414" y="110" width="190" height="32" rx="6" fill="var(--d-pill-ok-bg, #ecfdf5)" stroke="var(--d-pill-ok-border, #6ee7b7)" stroke-width="1"/>
+  <text x="509" y="130" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="var(--d-pill-ok-fg, #065f46)">Allow or log</text>
+
+  <rect x="414" y="150" width="190" height="32" rx="6" fill="var(--d-pill-warn-bg, #fffbeb)" stroke="var(--d-pill-warn-border, #fcd34d)" stroke-width="1"/>
+  <text x="509" y="170" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="var(--d-pill-warn-fg, #92400e)">Warn or request approval</text>
+
+  <rect x="414" y="190" width="190" height="32" rx="6" fill="var(--d-pill-err-bg, #fef2f2)" stroke="var(--d-pill-err-border, #fca5a5)" stroke-width="1"/>
+  <text x="509" y="210" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="var(--d-pill-err-fg, #991b1b)">Block or send for review</text>
+
+  <line x1="618" y1="144" x2="646" y2="144" stroke="var(--d-arrow, #64748b)" stroke-width="1.8" marker-end="url(#dlp-wf-arrow)"/>
+
+  <!-- Stage 3: Review and Respond -->
+  <rect x="652" y="84" width="140" height="120" rx="8" fill="var(--d-surface, #ffffff)" stroke="var(--d-border-strong, #334155)" stroke-width="1.5"/>
+  <rect x="652" y="84" width="140" height="26" rx="8" fill="var(--d-header-bg, #1e293b)"/>
+  <rect x="652" y="102" width="140" height="8" fill="var(--d-header-bg, #1e293b)"/>
+  <text x="722" y="101" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="var(--d-header-fg, #ffffff)">3. Review &amp; Respond</text>
+  <text x="722" y="136" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="var(--d-text-sub, #334155)">Inspect event logs</text>
+  <text x="722" y="156" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="var(--d-text-sub, #334155)">Escalate incidents</text>
+  <text x="722" y="176" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="var(--d-text-sub, #334155)">Tune policy rules</text>
+</svg>

@@ -20,7 +20,7 @@ DLP, *Data Loss Prevention* (Veri Kaybını Önleme) ifadesinin kısaltmasıdır
 
 - DLP, kurumun belirlediği hassas veri türleriyle eşleşen işlemleri politikalar doğrultusunda denetler; veri keşfi ürünlerinin yerini tutmaz.
 - Kurallar; veriyi kaydetme, kullanıcıyı uyarma, onay isteme veya belirli bir işlemi engelleme gibi eylemler tanımlayabilir.
-- DLP; uç nokta, depolama ve bulut gibi farklı ortamlarda uygulanabilir.
+- DLP; uç nokta, depolama, bulut ve ağ geçitleri gibi farklı ortamlarda uygulanabilir.
 - DLP tek başına tüm veri sızıntılarını önleyemez; doğru sınıflandırma, uygun politikalar ve düzenli gözden geçirme gerektirir.
 
 ## DLP neden önemlidir?
@@ -49,8 +49,6 @@ Veri sızıntıları çoğu zaman tek bir nedenden değil, insan hatası, zayıf
 - **Üçüncü taraf kaynaklı ihlaller:** Kurum adına veri işleyen bir hizmet sağlayıcının sistemlerinde yaşanan güvenlik olayı.
 - **Cihaz veya ortam kaybı:** Hassas verilerin bulunduğu, yeterince korunmamış bir cihazın ya da taşınabilir ortamın kaybolması veya çalınması.
 
-![Veri sızıntısının başlıca nedenlerini özetleyen şema](/images/dlp-nedir/veri-sizintisi-nedenleri.svg)
-
 DLP, belirlenmiş kurallara uyan durumları işaretleyebilir ve yapılandırmasına göre uyarı, inceleme veya engelleme gibi eylemleri devreye sokabilir.
 
 ## DLP çözümleri nerelerde uygulanır?
@@ -60,6 +58,7 @@ DLP çözümleri, verinin bulunduğu veya kullanıldığı ortama göre farklı 
 - **Uç nokta DLP'si:** Bilgisayar ve diğer kullanıcı cihazlarındaki dosya işlemlerini denetler. Örneğin dosyaların harici belleğe kopyalanması veya uygulamalar arasında paylaşılması için kurallar uygulayabilir.
 - **Depolama DLP'si:** Dosya sunucuları ve veri depolarında tutulan içerik ve erişim işlemlerine, belirlenen politikalara göre kontroller uygulamaya yardımcı olur.
 - **Bulut DLP'si:** Bulut hizmetlerinde saklanan veya paylaşılan verileri değerlendirir; uygunsuz erişim ve paylaşım durumlarını bulmaya destek olur.
+- **Ağ DLP'si:** Ağ geçitlerinde veya proxy'lerde giden ağ trafiğini (örneğin web yüklemeleri ve dosya aktarımları) izler; içeriği kurum dışına çıkmadan önce politika kurallarına göre inceler.
 - **E-posta DLP'si:** E-posta içeriğini ve eklerini politikalara göre kontrol ederek hassas bilginin uygun olmayan alıcılara gönderilmesini önlemeye yardımcı olur.
 
 ## Veri hangi aşamalarda korunabilir?
@@ -72,17 +71,19 @@ DLP politikaları, kapsam ve kullanılan ürüne bağlı olarak verinin farklı 
 
 Her çözüm bu durumların hepsini aynı ölçüde kapsamayabilir. Kurum, hangi sistemlerin ve işlemlerin koruma kapsamında olduğunu ayrıca belirlemelidir.
 
+{{< diagram "images/dlp/dlp-coverage-layers-tr.svg" "DLP katmanlarının veri durumlarıyla eşleşmesini gösteren şema" >}}
+
 ## DLP nasıl çalışır?
 
 DLP iş akışını üç temel aşamayla açıklayabiliriz:
 
-1. **Eşleştirme:** İçerik veya işlem, kurumun önceden belirlediği hassas veri göstergeleri ve sınıflandırma kurallarıyla karşılaştırılır.
+1. **Eşleştirme:** İçerik veya işlem, kurumun önceden belirlediği hassas veri göstergeleri ve sınıflandırma kurallarıyla karşılaştırılır; örneğin düzenli ifadeler ve anahtar kelimeler, dosya etiketleri veya meta veriler ve veri parmak izleri kullanılabilir.
 2. **Koruma:** Bir politika, verinin nasıl kullanılabileceğini belirler. Sistem işlemi kaydedebilir, kullanıcıyı uyarabilir, onay isteyebilir veya işlemi engelleyebilir.
 3. **İnceleme ve yanıt:** Olay kayıtları, politika eşleşmelerinin gözden geçirilmesine ve gerekli adımların belirlenmesine yardımcı olur.
 
-Sonuç, ürünün erişebildiği veriye ve kurumun yapılandırmasına bağlıdır. Şifreleme, desteklenmeyen dosya biçimleri veya eksik yapılandırma incelemeyi sınırlayabilir. Bu nedenle “incelenemedi” durumunda uygulanacak davranışın da önceden belirlenmesi önemlidir.
+{{< diagram "images/dlp/dlp-workflow-tr.svg" "DLP iş akışı: eşleştirme, koruma, inceleme ve yanıt" >}}
 
-![DLP'nin hassas veri göstergelerinden politika eylemine uzanan genel işleyişi](/images/dlp-nedir/dlp-is-akisi.svg)
+Sonuç, ürünün erişebildiği veriye ve kurumun yapılandırmasına bağlıdır. Şifreleme, desteklenmeyen dosya biçimleri veya eksik yapılandırma incelemeyi sınırlayabilir. Bu nedenle “incelenemedi” durumunda uygulanacak davranışın da önceden belirlenmesi önemlidir.
 
 ## Örnek DLP politikası
 
@@ -113,6 +114,10 @@ Bir çalışan, maaş bilgilerini içeren bir Excel dosyasını İK ekibi dış�
 - Eksik sınıflandırma, desteklenmeyen içerik biçimleri ve kapsam dışı uygulamalar bazı risklerin gözden kaçmasına yol açabilir.
 - Kurulum, diğer sistemlerle bütünleştirme ve devamlı politika bakımı zaman ve kaynak gerektirir.
 - Kullanıcı etkinliklerinin izlenmesi mahremiyet ve iş sürekliliği açısından dikkatli tasarım gerektirir.
+
+Uygulamada kurumlar, yeni politikaları genellikle önce yalnızca kayıt (denetim) modunda devreye alır; böylece yanlış pozitifleri ölçer ve uyarı ya da engelleme eylemlerini açmadan önce kuralları iyileştirir.
+
+{{< diagram "images/dlp/dlp-rollout-phases-tr.svg" "DLP politikası devreye alma aşamaları: denetim, uyarı ve yönlendirme, uygulama" >}}
 
 DLP riski azaltmaya yardımcı olur, ancak bütün sızıntı yollarını kapatmayı garanti etmez. Erişim kontrolü, şifreleme, yedekleme ve olay müdahalesi gibi diğer önlemlerle birlikte değerlendirilmelidir.
 

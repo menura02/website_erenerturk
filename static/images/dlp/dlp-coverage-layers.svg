@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 320" width="100%" role="img" aria-labelledby="dlp-cov-title dlp-cov-desc">
+  <title id="dlp-cov-title">DLP Coverage Across Environments and Data States</title>
+  <desc id="dlp-cov-desc">Diagram mapping Data at Rest, Data in Use, and Data in Transit to Endpoint, Storage, Cloud, Network, and Email DLP.</desc>
+
+  <!-- Card background -->
+  <rect x="1" y="1" width="818" height="318" rx="12" fill="var(--d-bg, #f8fafc)" stroke="var(--d-border, #cbd5e1)" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="34" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="var(--d-text, #0f172a)">DLP Enforcement Points &amp; Data States</text>
+  <text x="28" y="53" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="var(--d-muted, #475569)">How common DLP layers map to where data lives and moves</text>
+
+  <!-- Top Row: 3 Data States -->
+  <rect x="28" y="74" width="236" height="66" rx="8" fill="var(--d-surface, #ffffff)" stroke="var(--d-border-soft, #94a3b8)" stroke-width="1.5"/>
+  <rect x="28" y="74" width="236" height="6" rx="3" fill="var(--d-border-strong, #334155)"/>
+  <text x="146" y="101" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="var(--d-text, #0f172a)">Data at Rest</text>
+  <text x="146" y="121" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="var(--d-muted, #475569)">Stored on disks, servers &amp; cloud</text>
+
+  <rect x="292" y="74" width="236" height="66" rx="8" fill="var(--d-surface, #ffffff)" stroke="var(--d-border-soft, #94a3b8)" stroke-width="1.5"/>
+  <rect x="292" y="74" width="236" height="6" rx="3" fill="#0f766e"/>
+  <text x="410" y="101" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="var(--d-text, #0f172a)">Data in Use</text>
+  <text x="410" y="121" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="var(--d-muted, #475569)">Opened, edited, copied or printed</text>
+
+  <rect x="556" y="74" width="236" height="66" rx="8" fill="var(--d-surface, #ffffff)" stroke="var(--d-border-soft, #94a3b8)" stroke-width="1.5"/>
+  <rect x="556" y="74" width="236" height="6" rx="3" fill="#1d4ed8"/>
+  <text x="674" y="101" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="var(--d-text, #0f172a)">Data in Transit</text>
+  <text x="674" y="121" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="var(--d-muted, #475569)">Sent over network, web or email</text>
+
+  <!-- Connector lines -->
+  <line x1="146" y1="140" x2="146" y2="176" stroke="var(--d-border-soft, #94a3b8)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="410" y1="140" x2="410" y2="176" stroke="var(--d-border-soft, #94a3b8)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="674" y1="140" x2="674" y2="176" stroke="var(--d-border-soft, #94a3b8)" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- Section label -->
+  <rect x="28" y="162" width="764" height="1" fill="var(--d-divider, #e2e8f0)"/>
+  <rect x="330" y="152" width="160" height="20" rx="10" fill="var(--d-divider, #e2e8f0)"/>
+  <text x="410" y="166" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="var(--d-text-sub, #334155)">DLP DEPLOYMENT LAYERS</text>
+
+  <!-- Bottom Row: 5 DLP Layers -->
+  <!-- 1. Storage DLP -->
+  <rect x="28" y="188" width="140" height="104" rx="8" fill="var(--d-surface, #ffffff)" stroke="var(--d-border, #cbd5e1)" stroke-width="1.5"/>
+  <text x="98" y="213" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="var(--d-text, #0f172a)">Storage DLP</text>
+  <text x="98" y="233" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="var(--d-muted, #475569)">File servers &amp;</text>
+  <text x="98" y="248" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="var(--d-muted, #475569)">repositories</text>
+  <rect x="52" y="262" width="92" height="20" rx="4" fill="var(--d-badge-slate-bg, #f1f5f9)"/>
+  <text x="98" y="276" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="var(--d-badge-slate-fg, #334155)">At Rest</text>
+
+  <!-- 2. Cloud DLP -->
+  <rect x="184" y="188" width="140" height="104" rx="8" fill="var(--d-surface, #ffffff)" stroke="var(--d-border, #cbd5e1)" stroke-width="1.5"/>
+  <text x="254" y="213" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="var(--d-text, #0f172a)">Cloud DLP</text>
+  <text x="254" y="233" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="var(--d-muted, #475569)">SaaS apps &amp;</text>
+  <text x="254" y="248" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="var(--d-muted, #475569)">cloud sharing</text>
+  <rect x="202" y="262" width="104" height="20" rx="4" fill="var(--d-badge-slate-bg, #f1f5f9)"/>
+  <text x="254" y="276" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="var(--d-badge-slate-fg, #334155)">At Rest / In Transit</text>
+
+  <!-- 3. Endpoint DLP -->
+  <rect x="340" y="188" width="140" height="104" rx="8" fill="var(--d-surface, #ffffff)" stroke="var(--d-border, #cbd5e1)" stroke-width="1.5"/>
+  <text x="410" y="213" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="var(--d-text, #0f172a)">Endpoint DLP</text>
+  <text x="410" y="233" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="var(--d-muted, #475569)">Laptops, USBs,</text>
+  <text x="410" y="248" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="var(--d-muted, #475569)">clipboard &amp; print</text>
+  <rect x="358" y="262" width="104" height="20" rx="4" fill="var(--d-badge-teal-bg, #ccfbf1)"/>
+  <text x="410" y="276" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="var(--d-badge-teal-fg, #0f766e)">In Use / At Rest</text>
+
+  <!-- 4. Network DLP -->
+  <rect x="496" y="188" width="140" height="104" rx="8" fill="var(--d-surface, #ffffff)" stroke="var(--d-border, #cbd5e1)" stroke-width="1.5"/>
+  <text x="566" y="213" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="var(--d-text, #0f172a)">Network DLP</text>
+  <text x="566" y="233" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="var(--d-muted, #475569)">Proxies, gateways</text>
+  <text x="566" y="248" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="var(--d-muted, #475569)">&amp; web uploads</text>
+  <rect x="520" y="262" width="92" height="20" rx="4" fill="var(--d-badge-blue-bg, #dbeafe)"/>
+  <text x="566" y="276" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="var(--d-badge-blue-fg, #1d4ed8)">In Transit</text>
+
+  <!-- 5. Email DLP -->
+  <rect x="652" y="188" width="140" height="104" rx="8" fill="var(--d-surface, #ffffff)" stroke="var(--d-border, #cbd5e1)" stroke-width="1.5"/>
+  <text x="722" y="213" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="var(--d-text, #0f172a)">Email DLP</text>
+  <text x="722" y="233" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="var(--d-muted, #475569)">Outbound mail &amp;</text>
+  <text x="722" y="248" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="var(--d-muted, #475569)">attachments</text>
+  <rect x="676" y="262" width="92" height="20" rx="4" fill="var(--d-badge-blue-bg, #dbeafe)"/>
+  <text x="722" y="276" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="var(--d-badge-blue-fg, #1d4ed8)">In Transit</text>
+</svg>

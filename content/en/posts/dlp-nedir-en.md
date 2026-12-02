@@ -20,7 +20,7 @@ DLP stands for *Data Loss Prevention*. DLP solutions monitor how information is 
 
 - DLP applies policies to activities that match an organization's defined sensitive-data criteria; it is not a replacement for a data-discovery or inventory system.
 - Policies can log events, warn users, request approval, or block specific actions.
-- DLP can be applied across endpoints, storage, cloud services, and email.
+- DLP can be applied across endpoints, storage, cloud services, network gateways, and email.
 - DLP cannot prevent every data leak. Effective use depends on accurate classification, well-designed policies, and regular review.
 
 ## Why does DLP matter?
@@ -49,10 +49,6 @@ Data leaks often result from a combination of human error, weak controls, and te
 - **Third-party incidents:** A security incident at a service provider that processes data for the organization.
 - **Lost devices or media:** Losing a device or portable storage that contains inadequately protected information.
 
-| Human error | Misconfiguration / excessive access | Unapproved applications |
-| --- | --- | --- |
-| Malicious insider / compromised account | Third-party incident | Lost device or media |
-
 ## Where can DLP be applied?
 
 DLP solutions are commonly grouped by where information is stored or used. These categories vary by product and are not mutually exclusive.
@@ -60,6 +56,7 @@ DLP solutions are commonly grouped by where information is stored or used. These
 - **Endpoint DLP:** Applies controls to file activity on computers and other user devices, such as copying files to removable storage or sharing them between applications.
 - **Storage DLP:** Applies policy controls to content and access activity in file servers and data stores.
 - **Cloud DLP:** Evaluates information stored or shared in cloud services and helps identify inappropriate access or sharing.
+- **Network DLP:** Monitors outbound network traffic at gateways or proxies—such as web uploads and file transfers—to inspect content against policy rules before it leaves the organization.
 - **Email DLP:** Checks email content and attachments against policies to help prevent sensitive information from reaching inappropriate recipients.
 
 ## At what stages can data be protected?
@@ -72,21 +69,17 @@ Depending on the product and its scope, DLP policies can apply to data in differ
 
 Not every solution covers all of these states equally. Organizations need to define which systems and activities are in scope.
 
+{{< diagram "images/dlp/dlp-coverage-layers.svg" "Diagram mapping DLP layers to data states" >}}
+
 ## How does DLP work?
 
 A DLP workflow can be described in three stages:
 
-1. **Match:** Content or an activity is compared with predefined sensitive-data indicators and classification rules.
+1. **Match:** Content or an activity is compared with predefined sensitive-data indicators and classification rules—for example, pattern matching (regular expressions and keywords), file labels or metadata, and data fingerprints.
 2. **Protect:** A policy determines how the information may be used. The system can log the event, warn the user, request approval, or block the action.
 3. **Review and respond:** Event records help teams review policy matches and decide whether further action is needed.
 
-| **Content or activity →** | **Match against rules →** | **Policy decision** |
-| --- | --- | --- |
-
-The policy decision may result in one or more of these actions:
-
-| Allow or log | Warn or request approval | Block or send for review |
-| --- | --- | --- |
+{{< diagram "images/dlp/dlp-workflow.svg" "DLP workflow: match, protect, review and respond" >}}
 
 The outcome depends on what the product can access and how it is configured. Encryption, unsupported file formats, or incomplete configuration can limit inspection.
 
@@ -119,6 +112,10 @@ An employee tries to send an Excel file containing salary information to someone
 - Incomplete classification, unsupported file formats, and out-of-scope applications can leave some risks undetected.
 - Deployment, integration, and policy maintenance require time and resources.
 - Monitoring user activity needs to be designed carefully to respect privacy and avoid unnecessary disruption.
+
+In practice, organizations often roll out new policies in log-only (audit) mode first to measure false positives and refine rules before enabling warnings or blocking actions.
+
+{{< diagram "images/dlp/dlp-rollout-phases.svg" "DLP policy rollout phases: audit, warn and coach, enforce" >}}
 
 DLP helps reduce risk, but it cannot close every path to data leakage. It should be considered alongside access controls, encryption, backups, and incident response.
 
