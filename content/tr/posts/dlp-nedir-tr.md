@@ -1,16 +1,15 @@
 ---
 slug: "dlp-nedir"
 translationKey: "dlp-nedir"
-title: "DLP Nedir?"
+title: "DLP (Veri Kaybını Önleme) Nedir?"
 date: 2026-12-02T11:15:00+03:00
 draft: false
-description: "DLP'nin temel işleyişi, koruduğu veri türleri, örnek politikalar, avantajları ve mevzuattaki yeri."
+description: "DLP'nin nasıl çalıştığı, nerelerde uygulandığı, neleri koruyabildiği ve sınırları; örnek politikalar ve mevzuattaki yeri."
 categories: ["Siber Güvenlik"]
 tags: ["DLP", "veri güvenliği", "siber güvenlik"]
-image: ""
+images: ["images/og/dlp-nedir-tr.png"]
+projeler: ["network-dlp"]
 ---
-
-*Okuma süresi: 6 dakika · Son güncelleme: 2 Aralık 2026*
 
 Bir çalışan müşteri bilgilerini yanlış kişiye gönderirse ya da gizli bir dosyayı kişisel hesabına aktarmaya çalışırsa kurum bunu nasıl önleyebilir? **DLP**, bu tür hassas bilgi kullanımlarını fark etmeye ve kurumun kurallarına göre yönetmeye yardımcı olan güvenlik yaklaşımıdır.
 
@@ -35,7 +34,7 @@ Kurumlar, kendi faaliyetleri ve risklerine göre hangi bilgilerin hassas olduğu
 - **Finansal ve sağlık bilgileri:** Ödeme ayrıntıları, finansal kayıtlar veya sağlıkla ilgili bilgiler.
 - **Kuruma ait hassas bilgiler:** Ticari sırlar, ürün tasarımları, kaynak kodu veya henüz yayımlanmamış iş belgeleri.
 
-DLP bu bilgileri tanımak için kurumun belirlediği etiketleri, kuralları veya içerik göstergelerini kullanabilir. Bu, kurumun tüm verilerini keşfeden ya da envanterini çıkaran bir sistem olduğu anlamına gelmez.
+DLP bu bilgileri tanımak için kurumun belirlediği etiketleri, kuralları veya içerik göstergelerini kullanır. Verinin nerede durduğunu bulmak ise veri keşfi ve DSPM araçlarının işidir.
 
 ## Veri sızıntısının başlıca nedenleri
 
@@ -43,7 +42,7 @@ Veri sızıntıları çoğu zaman tek bir nedenden değil, insan hatası, zayıf
 
 - **İnsan hatası:** Dosyanın yanlış alıcıya gönderilmesi veya paylaşım bağlantısının gereğinden geniş bir kitleye açılması.
 - **Yanlış yapılandırma ve aşırı yetki:** Depolama alanlarının herkese açık bırakılması ya da çalışanlara işleri için gerekenden fazla erişim verilmesi.
-- **Onaysız uygulamalar:** Hassas bilgilerin kurum tarafından yönetilmeyen uygulama veya hizmetlerde paylaşılması.
+- **Onaysız uygulamalar:** Hassas bilgilerin kurum tarafından yönetilmeyen uygulama veya hizmetlerde paylaşılması; örneğin hassas metnin ya da dosyaların herkese açık üretken yapay zekâ sohbet servislerine yapıştırılması veya yüklenmesi.
 - **Kötü niyetli iç kullanım:** Yetkili bir kişinin veriyi izinsiz kopyalaması, paylaşması veya dışarı aktarması.
 - **Hesap ele geçirilmesi:** Çalınmış kimlik bilgileriyle yetkisiz kişilerin kurumsal verilere erişmesi.
 - **Üçüncü taraf kaynaklı ihlaller:** Kurum adına veri işleyen bir hizmet sağlayıcının sistemlerinde yaşanan güvenlik olayı.
@@ -58,7 +57,7 @@ DLP çözümleri, verinin bulunduğu veya kullanıldığı ortama göre farklı 
 - **Uç nokta DLP'si:** Bilgisayar ve diğer kullanıcı cihazlarındaki dosya işlemlerini denetler. Örneğin dosyaların harici belleğe kopyalanması veya uygulamalar arasında paylaşılması için kurallar uygulayabilir.
 - **Depolama DLP'si:** Dosya sunucuları ve veri depolarında tutulan içerik ve erişim işlemlerine, belirlenen politikalara göre kontroller uygulamaya yardımcı olur.
 - **Bulut DLP'si:** Bulut hizmetlerinde saklanan veya paylaşılan verileri değerlendirir; uygunsuz erişim ve paylaşım durumlarını bulmaya destek olur.
-- **Ağ DLP'si:** Ağ geçitlerinde veya proxy'lerde giden ağ trafiğini (örneğin web yüklemeleri ve dosya aktarımları) izler; içeriği kurum dışına çıkmadan önce politika kurallarına göre inceler.
+- **Ağ DLP'si:** Ağ geçitlerinde veya proxy'lerde giden ağ trafiğini (örneğin web yüklemeleri ve dosya aktarımları) izler; içeriği kurum dışına çıkmadan önce politika kurallarına göre inceler. Giden trafiğin çoğu TLS ile şifreli olduğundan ağ DLP'si içeriği görmek için genellikle TLS incelemesine (güvenilen bir proxy sertifikasıyla SSL/TLS araya girme) ihtiyaç duyar; aksi halde yalnızca hedef ve boyut gibi meta verileri görebilir.
 - **E-posta DLP'si:** E-posta içeriğini ve eklerini politikalara göre kontrol ederek hassas bilginin uygun olmayan alıcılara gönderilmesini önlemeye yardımcı olur.
 
 ## Veri hangi aşamalarda korunabilir?
@@ -77,13 +76,17 @@ Her çözüm bu durumların hepsini aynı ölçüde kapsamayabilir. Kurum, hangi
 
 DLP iş akışını üç temel aşamayla açıklayabiliriz:
 
-1. **Eşleştirme:** İçerik veya işlem, kurumun önceden belirlediği hassas veri göstergeleri ve sınıflandırma kurallarıyla karşılaştırılır; örneğin düzenli ifadeler ve anahtar kelimeler, dosya etiketleri veya meta veriler ve veri parmak izleri kullanılabilir.
+1. **Eşleştirme:** İçerik veya işlem, kurumun önceden belirlediği hassas veri göstergeleri ve sınıflandırma kurallarıyla karşılaştırılır. Yaygın teknikler şunlardır:
+   - **Desen eşleştirme:** düzenli ifadeler ve anahtar kelimeler; yanlış pozitifleri azaltmak için çoğu zaman kart numaralarında Luhn kontrolü gibi doğrulayıcılarla birlikte kullanılır.
+   - **Etiketler ve meta veriler:** kullanıcıların veya araçların dosyaya eklediği gizlilik etiketleri ya da dosya özellikleri.
+   - **Parmak izi ve birebir veri eşleştirme (EDM):** içeriğin bilinen belgeler veya kayıtlarla karşılaştırılması.
+   - **OCR ve makine öğrenmesi sınıflandırıcıları:** görsellerdeki metni ve kuralların yakalayamadığı belge türlerini tanıma.
 2. **Koruma:** Bir politika, verinin nasıl kullanılabileceğini belirler. Sistem işlemi kaydedebilir, kullanıcıyı uyarabilir, onay isteyebilir veya işlemi engelleyebilir.
-3. **İnceleme ve yanıt:** Olay kayıtları, politika eşleşmelerinin gözden geçirilmesine ve gerekli adımların belirlenmesine yardımcı olur.
+3. **İnceleme ve yanıt:** Olaylar uygun olduğunda bir SIEM veya SOAR platformuna iletilir; güvenlik ekibi politika eşleşmelerini önceliklendirerek inceler ve gerekli adımlara karar verir.
 
 {{< diagram "images/dlp/dlp-workflow-tr.svg" "DLP iş akışı: eşleştirme, koruma, inceleme ve yanıt" >}}
 
-Sonuç, ürünün erişebildiği veriye ve kurumun yapılandırmasına bağlıdır. Şifreleme, desteklenmeyen dosya biçimleri veya eksik yapılandırma incelemeyi sınırlayabilir. Bu nedenle “incelenemedi” durumunda uygulanacak davranışın da önceden belirlenmesi önemlidir.
+Sonuç, ürünün erişebildiği veriye ve kurumun yapılandırmasına bağlıdır. Şifreleme, desteklenmeyen dosya biçimleri veya eksik yapılandırma incelemeyi sınırlayabilir. Bu nedenle “incelenemedi” durumunda uygulanacak davranışın (fail-open: işleme izin ver, fail-closed: engelle) da önceden belirlenmesi önemlidir.
 
 ## Örnek DLP politikası
 
@@ -110,8 +113,8 @@ Bir çalışan, maaş bilgilerini içeren bir Excel dosyasını İK ekibi dış�
 
 **Eksileri ve sınırlamaları**
 
-- Aşırı geniş kurallar meşru işlemleri işaretleyebilir veya engelleyebilir; yanlış eşleşmelerin düzenli olarak ayarlanması gerekir.
-- Eksik sınıflandırma, desteklenmeyen içerik biçimleri ve kapsam dışı uygulamalar bazı risklerin gözden kaçmasına yol açabilir.
+- Aşırı geniş kurallar meşru işlemleri işaretler veya engeller; yanlış eşleşmelerin düzenli olarak ayarlanması gerekir.
+- Eksik sınıflandırma, desteklenmeyen içerik biçimleri ve kapsam dışı uygulamalar bazı risklerin gözden kaçmasına yol açar.
 - Kurulum, diğer sistemlerle bütünleştirme ve devamlı politika bakımı zaman ve kaynak gerektirir.
 - Kullanıcı etkinliklerinin izlenmesi mahremiyet ve iş sürekliliği açısından dikkatli tasarım gerektirir.
 
@@ -119,13 +122,17 @@ Uygulamada kurumlar, yeni politikaları genellikle önce yalnızca kayıt (denet
 
 {{< diagram "images/dlp/dlp-rollout-phases-tr.svg" "DLP politikası devreye alma aşamaları: denetim, uyarı ve yönlendirme, uygulama" >}}
 
-DLP riski azaltmaya yardımcı olur, ancak bütün sızıntı yollarını kapatmayı garanti etmez. Erişim kontrolü, şifreleme, yedekleme ve olay müdahalesi gibi diğer önlemlerle birlikte değerlendirilmelidir.
+DLP riski azaltır, ancak bütün sızıntı yollarını kapatamaz. Erişim kontrolü, şifreleme, yedekleme ve olay müdahalesi gibi diğer önlemlerle birlikte değerlendirilmelidir.
+
+## Teoriden laboratuvara
+
+Ağ katmanını uygulamada görmek için, giden dosya yüklemelerini bir Squid proxy'sinde ICAP ile yakalayıp bir karar servisine ileten [Network DLP Lab]({{< relref "projects/network-dlp-tr.md" >}}) projesini geliştirdim. Proje, ağ DLP'sinin trafik yolundaki yerini ve TLS inceleme noktasının neden önemli olduğunu gösteriyor. Bu bir öğrenme ve deney laboratuvarıdır; üretim amaçlı bir DLP ürünü değildir.
 
 ## Mevzuat ve sorumluluk
 
 Türkiye'de kişisel verilerin korunmasına ilişkin temel düzenleme 6698 sayılı KVKK'dır. Kanun, veri sorumlularına kişisel verilerin güvenliği için gerekli teknik ve idari tedbirleri alma yükümlülüğü getirir. Kişisel veri ihlali halinde Kurula ve etkilenen kişilere bildirim gerekebilir; Kurulun 2019/10 sayılı kararı, Kurula bildirimin öğrenmeden itibaren gecikmeksizin ve en geç 72 saat içinde yapılması gerektiğini belirtir.
 
-GDPR, kapsam koşulları oluştuğunda Avrupa Birliği'ndeki kişilerin verilerini işleyen kuruluşlara uygulanabilir. HIPAA ise ABD'de belirli sağlık kuruluşları ve iş ortaklarının korunan sağlık bilgilerine ilişkin yükümlülükler getirir. Hangi kuralların uygulanacağı kuruluşun faaliyetlerine, verinin niteliğine ve ilgili kişilere bağlıdır.
+GDPR, kapsam koşulları oluştuğunda Avrupa Birliği'ndeki kişilerin verilerini işleyen kuruluşlara uygulanabilir; bazı ihlallerde 20 milyon avroya veya kuruluşun dünya genelindeki yıllık cirosunun %4'üne (hangisi yüksekse) kadar idari para cezası öngörür. HIPAA ise ABD'de belirli sağlık kuruluşları ve iş ortaklarının korunan sağlık bilgilerine ilişkin yükümlülükler getirir. Hangi kuralların uygulanacağı kuruluşun faaliyetlerine, verinin niteliğine ve ilgili kişilere bağlıdır.
 
 DLP, bu yükümlülükleri destekleyebilecek teknik kontrollerden biridir; tek başına uyum sağlamaz. Bir ihlalin otomatik olarak belirli bir cezaya yol açtığı söylenemez. İdari yaptırımlar ve olası tazminat sorumluluğu, ihlalin niteliğine ve somut koşullara göre değerlendirilir; para cezası tutarları mevzuata göre değişebilir ve güncellenebilir. Bu bölüm genel bilgilendirme amaçlıdır, hukuki görüş değildir. ([KVKK Kanunu](https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6698.pdf), [KVKK veri ihlali bildirimi](https://www.kvkk.gov.tr/Icerik/5362/Veri-Ihlali-Bildirimi), [GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj))
 
@@ -138,3 +145,7 @@ Hayır. DLP, yapılandırıldığı ve erişebildiği veriler üzerinde kurallar
 ### DLP şifrelemenin yerine geçer mi?
 
 Hayır. Şifreleme, veriyi yetkisiz kişilerin okuyamaması için korur. DLP ise verinin kullanımına veya paylaşılmasına ilişkin kuralları uygular. Birlikte kullanılabilirler; farklı riskleri ele alırlar.
+
+### DLP, CASB ve DSPM'den nasıl ayrılır?
+
+CASB (çoğunlukla SSE'nin parçası olarak sunulur) bulut uygulamalarındaki erişimi ve etkinliği denetler; DLP'yi sıklıkla satır içi (inline) veya API üzerinden sağlar. DSPM, saklanan verileri keşfedip sınıflandırır ve güvenlik duruşunu değerlendirir. DLP ise verinin hareketi ve kullanımına ilişkin politikaları uygular. Üçü birbirini tamamlar ve çoğu zaman birlikte satılır.

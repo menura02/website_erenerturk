@@ -18,7 +18,7 @@
   <rect x="292" y="74" width="236" height="66" rx="8" fill="var(--d-surface, #ffffff)" stroke="var(--d-border-soft, #94a3b8)" stroke-width="1.5"/>
   <rect x="292" y="74" width="236" height="6" rx="3" fill="#0f766e"/>
   <text x="410" y="101" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="var(--d-text, #0f172a)">Kullanılan Veri</text>
-  <text x="410" y="121" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="var(--d-muted, #475569)">Açılan, düzenlenen veya yazdırılan</text>
+  <text x="410" y="121" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="var(--d-muted, #475569)" textLength="222" lengthAdjust="spacingAndGlyphs">Açılan, düzenlenen, kopyalanan veya yazdırılan</text>
 
   <rect x="556" y="74" width="236" height="66" rx="8" fill="var(--d-surface, #ffffff)" stroke="var(--d-border-soft, #94a3b8)" stroke-width="1.5"/>
   <rect x="556" y="74" width="236" height="6" rx="3" fill="#1d4ed8"/>

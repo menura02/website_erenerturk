@@ -1,16 +1,15 @@
 ---
 slug: "what-is-dlp"
 translationKey: "dlp-nedir"
-title: "What Is DLP?"
+title: "What Is DLP (Data Loss Prevention)?"
 date: 2026-12-02T11:32:00+03:00
 draft: false
-description: "Learn what DLP is, how it works, what it can protect, and how example policies relate to U.S. and EU regulations."
+description: "How DLP works, where it applies, what it protects and where it falls short, with an example policy and U.S./EU regulatory context."
 categories: ["Cybersecurity"]
 tags: ["DLP", "data security", "cybersecurity"]
-image: ""
+images: ["images/og/what-is-dlp-en.png"]
+projeler: ["network-dlp"]
 ---
-
-*6-minute read · Last updated: December 2, 2026*
 
 What can an organization do if an employee accidentally sends customer information to the wrong person or tries to move a confidential file to a personal account? **DLP** helps organizations identify and manage these kinds of sensitive-data activities according to their policies.
 
@@ -18,7 +17,7 @@ DLP stands for *Data Loss Prevention*. DLP solutions monitor how information is 
 
 ## Key takeaways
 
-- DLP applies policies to activities that match an organization's defined sensitive-data criteria; it is not a replacement for a data-discovery or inventory system.
+- DLP applies policies to activities that match an organization's defined sensitive-data criteria; it is not a data-discovery or inventory system.
 - Policies can log events, warn users, request approval, or block specific actions.
 - DLP can be applied across endpoints, storage, cloud services, network gateways, and email.
 - DLP cannot prevent every data leak. Effective use depends on accurate classification, well-designed policies, and regular review.
@@ -35,7 +34,7 @@ Organizations define sensitive information based on their operations and risks. 
 - **Financial and health information:** Payment details, financial records, or health-related information.
 - **Confidential business information:** Trade secrets, product designs, source code, or unpublished business documents.
 
-DLP can use organization-defined labels, rules, or content indicators to recognize this information. That does not make DLP a system for discovering or inventorying all of an organization's data.
+DLP uses organization-defined labels, rules, or content indicators to recognize this information. Finding where that data lives in the first place is the job of data discovery and DSPM tools.
 
 ## Common causes of data leakage
 
@@ -43,11 +42,13 @@ Data leaks often result from a combination of human error, weak controls, and te
 
 - **Human error:** Sending a file to the wrong recipient or making a sharing link available to too many people.
 - **Misconfiguration and excessive access:** Leaving storage exposed or giving employees more access than they need.
-- **Unapproved applications:** Sharing sensitive information through services that the organization does not manage.
+- **Unapproved applications:** Sharing sensitive information through services that the organization does not manage, including pasting sensitive text or uploading files to public generative AI chat services.
 - **Malicious insider activity:** An authorized person copying, sharing, or transferring information without permission.
 - **Account compromise:** Unauthorized access to organizational information using stolen credentials.
 - **Third-party incidents:** A security incident at a service provider that processes data for the organization.
 - **Lost devices or media:** Losing a device or portable storage that contains inadequately protected information.
+
+DLP can flag situations that match defined rules and, depending on its configuration, trigger actions such as warning, review, or blocking.
 
 ## Where can DLP be applied?
 
@@ -56,7 +57,7 @@ DLP solutions are commonly grouped by where information is stored or used. These
 - **Endpoint DLP:** Applies controls to file activity on computers and other user devices, such as copying files to removable storage or sharing them between applications.
 - **Storage DLP:** Applies policy controls to content and access activity in file servers and data stores.
 - **Cloud DLP:** Evaluates information stored or shared in cloud services and helps identify inappropriate access or sharing.
-- **Network DLP:** Monitors outbound network traffic at gateways or proxies—such as web uploads and file transfers—to inspect content against policy rules before it leaves the organization.
+- **Network DLP:** Monitors outbound network traffic at gateways or proxies—such as web uploads and file transfers—to inspect content against policy rules before it leaves the organization. Because most outbound traffic is TLS-encrypted, network DLP generally needs TLS inspection (interception with a trusted proxy certificate) to see content; without it, only metadata such as destination and size is visible.
 - **Email DLP:** Checks email content and attachments against policies to help prevent sensitive information from reaching inappropriate recipients.
 
 ## At what stages can data be protected?
@@ -75,13 +76,17 @@ Not every solution covers all of these states equally. Organizations need to def
 
 A DLP workflow can be described in three stages:
 
-1. **Match:** Content or an activity is compared with predefined sensitive-data indicators and classification rules—for example, pattern matching (regular expressions and keywords), file labels or metadata, and data fingerprints.
+1. **Match:** Content or an activity is compared with predefined sensitive-data indicators and classification rules. Common techniques include:
+   - **Pattern matching:** regular expressions and keywords, often paired with validators such as a Luhn check for card numbers to cut false positives.
+   - **Labels and metadata:** sensitivity labels or file properties applied by users or tools.
+   - **Fingerprints and exact data matching (EDM):** comparing content with known documents or records.
+   - **OCR and machine-learning classifiers:** recognizing text inside images and document types that rules miss.
 2. **Protect:** A policy determines how the information may be used. The system can log the event, warn the user, request approval, or block the action.
-3. **Review and respond:** Event records help teams review policy matches and decide whether further action is needed.
+3. **Review and respond:** Events are forwarded to a SIEM or SOAR platform where applicable, and the security team triages policy matches and decides whether further action is needed.
 
 {{< diagram "images/dlp/dlp-workflow.svg" "DLP workflow: match, protect, review and respond" >}}
 
-The outcome depends on what the product can access and how it is configured. Encryption, unsupported file formats, or incomplete configuration can limit inspection.
+The outcome depends on what the product can access and how it is configured. Encryption, unsupported file formats, or incomplete configuration can limit inspection. That is why the behavior for content that cannot be inspected, either fail-open (allow it) or fail-closed (block it), should be decided in advance.
 
 ## Example DLP policy
 
@@ -108,8 +113,8 @@ An employee tries to send an Excel file containing salary information to someone
 
 **Limitations**
 
-- Overly broad rules can flag or block legitimate activity, so policies need ongoing tuning.
-- Incomplete classification, unsupported file formats, and out-of-scope applications can leave some risks undetected.
+- Overly broad rules flag or block legitimate activity, so policies need ongoing tuning.
+- Incomplete classification, unsupported file formats, and out-of-scope applications leave some risks undetected.
 - Deployment, integration, and policy maintenance require time and resources.
 - Monitoring user activity needs to be designed carefully to respect privacy and avoid unnecessary disruption.
 
@@ -117,7 +122,11 @@ In practice, organizations often roll out new policies in log-only (audit) mode 
 
 {{< diagram "images/dlp/dlp-rollout-phases.svg" "DLP policy rollout phases: audit, warn and coach, enforce" >}}
 
-DLP helps reduce risk, but it cannot close every path to data leakage. It should be considered alongside access controls, encryption, backups, and incident response.
+DLP reduces risk, but it cannot close every path to data leakage. It should be considered alongside access controls, encryption, backups, and incident response.
+
+## From theory to a lab
+
+To see the network layer in practice, I built the [Network DLP Lab]({{< relref "projects/network-dlp-en.md" >}}), which intercepts outbound file uploads at a Squid proxy via ICAP and passes them to a decision service. It illustrates where network DLP sits in the traffic path and why the TLS inspection point matters. It is a lab for learning and experimentation, not a production DLP product.
 
 ## Regulations and organizational responsibility
 
@@ -135,8 +144,12 @@ DLP can support an organization's security controls, but it does not by itself e
 
 ### Does DLP prevent every data leak?
 
-No. DLP enforces policies only for information and activities within its configured scope. Out-of-scope applications, unrecognized content, and misconfigured policies can limit protection. DLP should be part of a broader data-security program.
+No. DLP enforces policies only for information and activities within its configured scope. Out-of-scope applications, unrecognized content, and misconfigured policies limit protection, so DLP should be part of a broader data-security program.
 
 ### Does DLP replace encryption?
 
 No. Encryption protects information from being read by unauthorized people. DLP governs how information may be used or shared. They address different risks and can be used together.
+
+### How is DLP different from CASB and DSPM?
+
+CASB (often delivered as part of SSE) controls access and activity in cloud applications and frequently provides DLP inline or through APIs. DSPM discovers and classifies data and assesses its security posture at rest. DLP enforces policies on how data moves and is used. The three are complementary and are often sold together.
