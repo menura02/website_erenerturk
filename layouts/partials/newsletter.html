@@ -1,14 +1,14 @@
 {{ $title := "Newsletter" }}
-{{ $desc := "Signup for news and special offers!" }}
-{{ $placeholder := "Email" }}
+{{ $desc := "Get notified about new posts." }}
+{{ $placeholder := "you@example.com" }}
 {{ $btn := "Subscribe" }}
 {{ $thanksTitle := "Thank you!" }}
 {{ $thanksDesc := "You have successfully joined our subscriber list." }}
 
 {{ if eq .Language.Lang "tr" }}
   {{ $title = "Ücretsiz Bülten" }}
-  {{ $desc = "Yeni yazılarımdan ilk siz haberdar olmak için e-posta bültenime kayıt olabilirsiniz." }}
-  {{ $placeholder = "E-posta adresiniz" }}
+  {{ $desc = "Yeni yazılardan haberdar ol." }}
+  {{ $placeholder = "adiniz@example.com" }}
   {{ $btn = "Abone Ol" }}
   {{ $thanksTitle = "Teşekkürler!" }}
   {{ $thanksDesc = "Bülten aboneliğiniz başarıyla tamamlandı." }}
@@ -221,16 +221,16 @@
         max-width: 100% !important;
       }
       #mlb2-44506427.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input::-webkit-input-placeholder,
-      #mlb2-44506427.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow input::-webkit-input-placeholder { color: #333333; }
+      #mlb2-44506427.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow input::-webkit-input-placeholder { color: #9ca3af; }
 
       #mlb2-44506427.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input::-moz-placeholder,
-      #mlb2-44506427.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow input::-moz-placeholder { color: #333333; }
+      #mlb2-44506427.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow input::-moz-placeholder { color: #9ca3af; }
 
       #mlb2-44506427.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input:-ms-input-placeholder,
-      #mlb2-44506427.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow input:-ms-input-placeholder { color: #333333; }
+      #mlb2-44506427.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow input:-ms-input-placeholder { color: #9ca3af; }
 
       #mlb2-44506427.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input:-moz-placeholder,
-      #mlb2-44506427.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow input:-moz-placeholder { color: #333333; }
+      #mlb2-44506427.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow input:-moz-placeholder { color: #9ca3af; }
 
       #mlb2-44506427.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow textarea, #mlb2-44506427.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow textarea {
         background-color: #ffffff !important;
@@ -608,7 +608,7 @@
 
             <div class="ml-form-embedContent" style=" ">
                 <h4>{{ $title }}</h4>
-                  <p>{{ $desc }}</p>
+                  {{- with $desc }}<p>{{ . }}</p>{{ end }}
             </div>
 
             <form class="ml-block-form" action="https://assets.mailerlite.com/jsonp/2552747/forms/194942649694684370/subscribe" data-code="" method="post" target="_blank">

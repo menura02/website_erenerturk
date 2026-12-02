@@ -71,7 +71,7 @@ draft: false
 description: "Yazının bir iki cümlelik özeti"
 categories: ["Genel"]
 tags: ["hugo", "web"]
-image: ""
+images: []
 ---
 
 Yazı içeriği buraya gelecek...
@@ -85,7 +85,7 @@ Yazı içeriği buraya gelecek...
 | `description` | Listede ve arama motorlarında görünen özet | Kısa tut, 160 karakteri geçmesin. |
 | `categories`  | Kategoriler | Örnek: `["Yazılım"]` |
 | `tags`        | Etiketler | Örnek: `["hugo", "github"]` |
-| `image`       | Kapak görseli (isteğe bağlı) | Kullanmıyorsan `""` bırak. |
+| `images`      | Paylaşım (Open Graph) görseli, 1200×630 PNG önerilir | Ör. `["images/og/yazi-adi.png"]`; kullanmıyorsan `[]` bırak. Okuma süresi ve tarih şablondan otomatik gelir, yazıya elle ekleme. |
 | `projeler`    | Yazıyı bir projeyle ilişkilendirir (isteğe bağlı) | Proje dosyasının adı: `projeler: ["kartvizit"]`. Ayrıntı için aşağıdaki "Projeler" bölümüne bak. |
 
 ## 4. Yazıyı yaz
