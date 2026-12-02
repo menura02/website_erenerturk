@@ -4,6 +4,24 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) biçimini izle
 
 Sürüm numarası MAJOR.MINOR.PATCH biçimindedir: MAJOR = site yapısı veya URL değişikliği (mevcut bağlantıları bozar), MINOR = yeni bölüm, özellik veya sayfa, PATCH = hata düzeltmesi, metin düzeltmesi, stil ayarı. Tek başına blog yazıları sürüm artışı gerektirmez.
 
+## [1.4.0] - 2026-12-02
+
+### Eklendi
+- `diagram` kısa kodu: `static/` altındaki SVG'yi sayfaya satır içi ekler, açık/koyu temaya uyar; isteğe bağlı ikinci parametre erişilebilir etiket (`aria-label`) olur.
+- "DLP Nedir?" yazısına (TR ve EN) kapsam katmanları, iş akışı ve devreye alma aşamaları diyagramları; Türkçe yazı için Türkçe diyagramlar.
+- DLP yazısına ağ DLP'si, eşleştirme yöntemleri örnekleri ve önce denetim (yalnızca kayıt) modunda devreye alma notu.
+
+### Değiştirildi
+- Diyagramlar dar ekranlarda en az 720 px genişlikte kalır ve kendi içinde yatay kaydırılır; telefonda yazılar okunur.
+- İçindekiler tablosunda etkin başlık kaydırma konumuna göre işaretlenir; başlığa atlarken üst menünün altında kalmaz.
+- `.gitignore` Hugo'ya göre sadeleştirildi; `.hugo_build.lock` artık izlenmiyor.
+
+### Düzeltildi
+- Türkçe DLP yazısındaki olmayan dosyalara işaret eden iki kırık görsel kaldırıldı.
+
+### Kaldırıldı
+- Kullanılmayan `clock.jpg`, `pottery.jpg` ve `thanks.jpg` görselleri.
+
 ## [1.3.0] - 2026-12-02
 
 ### Eklendi
