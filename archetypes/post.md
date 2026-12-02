@@ -6,7 +6,7 @@ description: "description"
 categories: []
 tags: []
 projeler: []
-image: ""
+images: []
 ---
 
 Yazı içeriği buraya gelecek...
