@@ -1,4 +1,4 @@
-navbar_title = 'Eren Ertürk'
+navbar_title = '<img class="site-logo site-logo-light" src="/logo.svg" alt="Eren Ertürk" width="283" height="43"><img class="site-logo site-logo-dark" src="/logo-dark.svg" alt="" aria-hidden="true" width="283" height="43">'
 hide_navbar_on_scroll = true
 footer = "Copyright © Eren Ertürk"
 author.name = "Eren Ertürk"
