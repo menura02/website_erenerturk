@@ -3,7 +3,7 @@ slug: "what-is-dlp"
 translationKey: "dlp-nedir"
 title: "What Is DLP (Data Loss Prevention)?"
 date: 2026-12-02T11:32:00+03:00
-draft: false
+draft: true
 description: "How DLP works, where it applies, what it protects and where it falls short, with an example policy and Türkiye/U.S./EU regulations."
 categories: ["Cybersecurity"]
 tags: ["DLP", "data security", "cybersecurity"]
