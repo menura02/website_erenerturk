@@ -3,7 +3,7 @@ slug: "dlp-nedir"
 translationKey: "dlp-nedir"
 title: "DLP (Veri Kaybını Önleme) Nedir?"
 date: 2026-12-02T11:15:00+03:00
-draft: false
+draft: true
 description: "DLP'nin nasıl çalıştığı, nerelerde uygulandığı, neleri koruyabildiği ve sınırları; örnek politikalar ve mevzuattaki yeri."
 categories: ["Siber Güvenlik"]
 tags: ["DLP", "veri güvenliği", "siber güvenlik"]
